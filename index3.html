@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <title>💳 الإيداع</title>
+  <link rel="stylesheet" href="css.html">
+</head>
+<body>
+  <header>💳 صفحة الإيداع</header>
+  <nav>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="index2.html">✈️ لعبة الطائرة</a>
+    <a href="index4.html">💸 السحب</a>
+  </nav>
+  <div class="container">
+    <h2>إيداع رصيد</h2>
+    <input id="depositAmount" type="number" value="500" min="1">
+    <button id="depositBtn" class="btn-info">➕ إيداع</button>
+    <p id="status">💡 أدخل المبلغ الذي تريد إيداعه</p>
+  </div>
+
+<script>
+let balance=1000;
+document.getElementById("depositBtn").onclick=()=>{
+  let amount=parseInt(document.getElementById("depositAmount").value);
+  if(amount>0){
+    balance+=amount;
+    document.getElementById("status").textContent="✅ تم إيداع "+amount+" بنجاح! رصيدك الجديد: "+balance;
+  }else{
+    document.getElementById("status").textContent="❌ مبلغ غير صالح";
+  }
+};
+</script>
+</body>
+</html>

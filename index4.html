@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <title>💸 السحب</title>
+  <link rel="stylesheet" href="css.html">
+</head>
+<body>
+  <header>💸 صفحة السحب عبر Binance</header>
+  <nav>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="index2.html">✈️ لعبة الطائرة</a>
+    <a href="index3.html">💳 الإيداع</a>
+  </nav>
+  <div class="container">
+    <h2>سحب الرصيد</h2>
+    <input id="withdrawAmount" type="number" value="200" min="1" placeholder="المبلغ">
+    <input id="wallet" type="text" placeholder="عنوان محفظة Binance">
+    <button id="withdrawBtn" class="btn-danger">💸 سحب</button>
+    <p id="status">💡 أدخل المبلغ وعنوان محفظتك لسحب الأموال (وهمي)</p>
+  </div>
+
+<script>
+let balance=1000;
+document.getElementById("withdrawBtn").onclick=()=>{
+  let amount=parseInt(document.getElementById("withdrawAmount").value);
+  let wallet=document.getElementById("wallet").value.trim();
+  if(amount>0 && amount<=balance && wallet!==""){
+    balance-=amount;
+    document.getElementById("status").textContent="✅ تم إرسال "+amount+" إلى محفظة Binance: "+wallet+" | الرصيد المتبقي: "+balance;
+  }else{
+    document.getElementById("status").textContent="❌ تحقق من المبلغ أو المحفظة";
+  }
+};
+</script>
+</body>
+</html>
